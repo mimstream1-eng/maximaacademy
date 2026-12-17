@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAXIMA ACADEMY 2027 · Futuristic Gamified Command Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060a14',
+            midnight: '#0c1324',
+            hud: '#111b33',
+            cyanGlow: '#00f0ff',
+            goldGlow: '#fbbf24',
+            emeraldGlow: '#10b981',
+            violetGlow: '#a855f7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom futuristic HUD & gamification aesthetics */
+    :root {
+      --bg-obsidian: #060a14;
+      --bg-midnight: #0c1324;
+      --cyan-neon: #00f0ff;
+      --gold-neon: #fbbf24;
+      --emerald-neon: #10b981;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.07), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.07), transparent 40%),
+        linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .glass-panel {
+      background: rgba(14, 23, 43, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-gold {
+      background: rgba(24, 20, 10, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(251, 191, 36, 0.12);
+    }
+
+    .glass-emerald {
+      background: rgba(8, 28, 24, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(16, 185, 129, 0.12);
+    }
+
+    .hud-corner {
+      position: relative;
+    }
+    .hud-corner::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid #00f0ff;
+      border-left: 2px solid #00f0ff;
+      border-top-left-radius: 12px;
+      pointer-events: none;
+    }
+    .hud-corner::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 12px;
+      height: 12px;
+      border-bottom: 2px solid #fbbf24;
+      border-right: 2px solid #fbbf24;
+      border-bottom-right-radius: 12px;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.25); }
+      50% { box-shadow: 0 0 22px rgba(0, 240, 255, 0.55); }
+    }
+
+    .neon-pulse {
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    .progress-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmerBar 2.8s infinite;
+    }
+
+    @keyframes shimmerBar {
+      0% { left: -60%; }
+      100% { left: 120%; }
+    }
+
+    /* Custom scrollbar for desktop while keeping mobile sleek */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060a14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.5);
+    }
+
+    /* Toast animation */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-10">
+
+  <!-- TOP HUD COMMAND HEADER -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-cyanGlow/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanGlow/20 via-midnight to-goldGlow/20 border border-cyanGlow/40 flex items-center justify-center neon-pulse">
+            <i class="fa-solid fa-atom text-cyanGlow text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white">MAXIMA ACADEMY</span>
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-goldGlow/15 text-goldGlow border border-goldGlow/40">2027</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400">Sistem Pembinaan, Duplikasi &amp; Pertumbuhan Berkelanjutan</p>
+          </div>
+        </div>
+
+        <!-- XP / Rank Pill & Quick Reset -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-hud/90 border border-cyanGlow/25">
+            <i class="fa-solid fa-bolt text-goldGlow text-xs"></i>
+            <span id="headerXpText" class="font-mono text-xs font-bold text-cyanGlow">0 XP</span>
+            <span class="text-slate-600">|</span>
+            <span id="headerRankText" class="text-xs font-semibold text-amber-300">Rookie Initiate</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="openResetModal()"
+            title="Reset Data Demo"
+            class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-slate-900/90 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700/70 hover:border-rose-500/40 transition text-xs font-semibold flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden md:inline">Reset Demo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROLE SWITCHER BAR (MITRA / LEADER / ADMIN PERUSAHAAN) -->
+      <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span class="font-mono uppercase tracking-wider text-[11px] text-cyanGlow">Mode Akses:</span>
+          <span id="roleDescBadge" class="text-slate-300 truncate">Akses misi harian, kurikulum, standar &amp; jadwal 2027</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 sm:flex sm:gap-2 bg-obsidian/80 p-1 rounded-xl border border-slate-800">
+          <button
+            id="roleBtn-mitra"
+            type="button"
+            onclick="switchRole('mitra')"
+            class="role-tab px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-user-astronaut"></i>
+            <span>Mitra</span>
+          </button>
+          <button
+            id="roleBtn-leader"
+            type="button"
+            onclick="switchRole('leader')"
+            class="role-tab px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-chess-king"></i>
+            <span>Leader</span>
+          </button>
+          <button
+            id="roleBtn-admin"
+            type="button"
+            onclick="switchRole('admin')"
+            class="role-tab px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DESKTOP SUB-NAVIGATION TABS -->
+  <nav class="hidden lg:block max-w-7xl mx-auto px-6 pt-4">
+    <div class="glass-panel rounded-2xl p-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button data-nav="overview" onclick="navigateTo('overview')" class="nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Command &amp; Alur 6 Tahap</span>
+        </button>
+        <button data-nav="standards" onclick="navigateTo('standards')" class="nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-cubes"></i>
+          <span>4 Pilar Standar &amp; Quests</span>
+        </button>
+        <button data-nav="events" onclick="navigateTo('events')" class="nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Program &amp; Jadwal 2027</span>
+        </button>
+        <button data-nav="monitoring" onclick="navigateTo('monitoring')" class="nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <i class="fa-solid fa- radar"></i>
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Monitoring &amp; Scorecard</span>
+        </button>
+      </div>
+      <div class="pr-3 font-mono text-[11px] text-emeraldGlow flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emeraldGlow animate-ping"></span>
+        <span>SYNCED · 2027</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-6">
+
+    <!-- GAMIFICATION STATUS HUD STRIP (ALWAYS VISIBLE FOR INSTANT FEEDBACK) -->
+    <section class="glass-panel hud-corner rounded-2xl p-4 sm:p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Rank & XP -->
+        <div class="lg:col-span-5 flex items-center gap-4">
+          <div id="rankIconBox" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-cyanGlow/20 to-emeraldGlow/20 border border-cyanGlow/40 flex flex-col items-center justify-center shrink-0">
+            <i id="rankIcon" class="fa-solid fa-rocket text-2xl text-cyanGlow"></i>
+            <span id="rankLevelNum" class="font-mono text-[10px] font-bold text-goldGlow mt-0.5">LV.1</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyanGlow">Current Rank</span>
+              <span id="xpCounterBadge" class="font-mono text-xs font-bold text-goldGlow">0 / 250 XP</span>
+            </div>
+            <h2 id="rankTitleDisplay" class="font-display text-lg sm:text-xl font-bold text-white truncate">Rookie Initiate</h2>
+            <div class="w-full h-3 rounded-full bg-slate-900 border border-slate-700/80 mt-2 overflow-hidden">
+              <div id="xpProgressBar" class="h-full rounded-full bg-gradient-to-r from-cyanGlow via-emeraldGlow to-goldGlow progress-shine transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <p id="nextRankHint" class="text-[11px] text-slate-400 mt-1">Selesaikan misi &amp; standar untuk naik ke Field Duplicator</p>
+          </div>
+        </div>
+
+        <!-- 3 Core Progress Bars -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Bar 1: Kurikulum & 4 Pilar -->
+          <div class="p-3 rounded-xl bg-obsidian/70 border border-slate-800">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-layer-group text-cyanGlow"></i>
+                Kurikulum &amp; Pilar
+              </span>
+              <span id="pctStandards" class="font-mono font-bold text-cyanGlow">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barStandards" class="h-full bg-cyanGlow transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Pilar 1–4 &amp; misi harian</p>
+          </div>
+
+          <!-- Bar 2: Kesiapan Duplikasi -->
+          <div class="p-3 rounded-xl bg-obsidian/70 border border-slate-800">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-people-arrows text-emeraldGlow"></i>
+                Tim Duplikasi
+              </span>
+              <span id="pctDuplication" class="font-mono font-bold text-emeraldGlow">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barDuplication" class="h-full bg-emeraldGlow transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Pitch, Teach-Back &amp; MBA</p>
+          </div>
+
+          <!-- Bar 3: Kualifikasi 10 Sponsor MPT -->
+          <div class="p-3 rounded-xl bg-obsidian/70 border border-slate-800">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-award text-goldGlow"></i>
+                Syarat MPT (10)
+              </span>
+              <span id="mptSponsorCountText" class="font-mono font-bold text-goldGlow">0/10</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barMpt" class="h-full bg-goldGlow transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center justify-between mt-1.5">
+              <span id="mptStatusLabel" class="text-[10px] text-slate-400">Belum memenuhi MPT</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="adjustSponsors(-1)" class="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center">-</button>
+                <button type="button" onclick="adjustSponsors(1)" class="w-5 h-5 rounded bg-goldGlow/20 hover:bg-goldGlow/35 text-goldGlow border border-goldGlow/40 text-xs font-bold flex items-center justify-center">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Badges Strip -->
+      <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-medal text-goldGlow"></i>
+          Badge Terbuka:
+        </span>
+        <div id="badgesContainer" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: COMMAND & ALUR 6 TAHAP (MASALAH -> SOLUSI -> HASIL AKHIR)     -->
+    <!-- ===================================================================== -->
+    <section id="view-overview" class="view-section space-y-6">
+      <!-- Problem-to-Solution Chain Banner -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow">Rantai Diagnostik Organisasi</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Dari Akar Masalah ke Solusi Pertemuan</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emeraldGlow/15 text-emeraldGlow border border-emeraldGlow/30 self-start md:self-auto">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Klik tiap node untuk detail
+          </span>
+        </div>
+
+        <!-- Chain Nodes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <button type="button" onclick="inspectChainNode('stagnasi')" class="text-left p-4 rounded-xl bg-rose-950/35 hover:bg-rose-950/55 border border-rose-500/30 transition group">
+            <div class="flex items-center justify-between text-rose-400 mb-2">
+              <span class="font-mono text-[11px] font-bold">DAMPAK #1</span>
+              <i class="fa-solid fa-arrow-trend-down"></i>
+            </div>
+            <div class="font-display font-bold text-white text-sm sm:text-base">Pertumbuhan Stagnan</div>
+            <p class="text-xs text-slate-300 mt-1">Aktivitas berjalan namun ekspansi jaringan melambat.</p>
+          </button>
+
+          <button type="button" onclick="inspectChainNode('minim-leader')" class="text-left p-4 rounded-xl bg-amber-950/35 hover:bg-amber-950/55 border border-amber-500/30 transition">
+            <div class="flex items-center justify-between text-amber-400 mb-2">
+              <span class="font-mono text-[11px] font-bold">SEBAB #1</span>
+              <i class="fa-solid fa-user-slash"></i>
+            </div>
+            <div class="font-display font-bold text-white text-sm sm:text-base">Leader / Penggerak Minim</div>
+            <p class="text-xs text-slate-300 mt-1">Mesin penggerak masih bertumpu pada orang lama.</p>
+          </button>
+
+          <button type="button" onclick="inspectChainNode('no-duplikasi')" class="text-left p-4 rounded-xl bg-amber-950/30 hover:bg-amber-950/50 border border-amber-500/25 transition">
+            <div class="flex items-center justify-between text-amber-300 mb-2">
+              <span class="font-mono text-[11px] font-bold">SEBAB #2</span>
+              <i class="fa-solid fa-clone"></i>
+            </div>
+            <div class="font-display font-bold text-white text-sm sm:text-base">Tidak Ada Tim Duplikasi</div>
+            <p class="text-xs text-slate-300 mt-1">Belum terbentuk unit kecil yang menggandakan sistem.</p>
+          </button>
+
+          <button type="button" onclick="inspectChainNode('minim-paham')" class="text-left p-4 rounded-xl bg-cyan-950/30 hover:bg-cyan-950/50 border border-cyan-500/25 transition">
+            <div class="flex items-center justify-between text-cyan-300 mb-2">
+              <span class="font-mono text-[11px] font-bold">SEBAB #3</span>
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <div class="font-display font-bold text-white text-sm sm:text-base">Pemahaman Minim</div>
+            <p class="text-xs text-slate-300 mt-1">Marketing Plan &amp; Product Knowledge belum dikuasai merata.</p>
+          </button>
+
+          <button type="button" onclick="inspectChainNode('solusi-pertemuan')" class="sm:col-span-2 lg:col-span-1 text-left p-4 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/60 border border-emeraldGlow/40 transition">
+            <div class="flex items-center justify-between text-emeraldGlow mb-2">
+              <span class="font-mono text-[11px] font-bold">SOLUSI UTAMA</span>
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <div class="font-display font-bold text-white text-sm sm:text-base">Pertemuan &amp; Maxima Academy</div>
+            <p class="text-xs text-emerald-100/80 mt-1">Menyatukan standar, melatih duplikasi &amp; mencetak leader.</p>
+          </button>
+        </div>
+
+        <!-- Inspector Box -->
+        <div id="chainInspectorBox" class="mt-4 p-4 rounded-xl bg-obsidian/80 border border-cyanGlow/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span id="inspectorTag" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emeraldGlow/15 text-emeraldGlow">SOLUSI UTAMA</span>
+            <h3 id="inspectorTitle" class="font-display font-bold text-white text-base mt-1.5">Pertemuan Terstruktur di bawah Maxima Academy</h3>
+            <p id="inspectorDesc" class="text-xs sm:text-sm text-slate-300 mt-1">
+              Pertemuan bukan sekadar kumpul, melainkan mesin pengubah: menutup celah pengetahuan via SBC/SBO &amp; MBA, membangun tim duplikasi lewat praktik ajar-ulang, lalu menguatkan leader di MPT.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('events')" class="px-4 py-2.5 rounded-xl bg-cyanGlow text-obsidian font-bold text-xs shrink-0 hover:bg-cyan-300 transition flex items-center gap-1.5 self-start sm:self-center">
+            <span>Lihat Program</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 STAGES HULU KE HILIR INTERACTIVE -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-goldGlow">Arsitektur Sistem 2027</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Alur 6 Tahap (Hulu ke Hilir)</h2>
+          </div>
+          <span class="text-xs text-slate-400">Tandai tahap yang sudah dipahami tim Anda (+25 XP/tahap)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="stagesGrid"></div>
+      </div>
+
+      <!-- ROLE-SPECIFIC WORKSPACE PANEL -->
+      <div id="roleWorkspaceCard" class="glass-gold rounded-2xl p-4 sm:p-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: 4 PILAR STANDAR MITRA & EVENT + GAMIFIED QUESTS               -->
+    <!-- ===================================================================== -->
+    <section id="view-standards" class="view-section hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow">Cetak Biru Kualitas</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">4 Pilar Standar Mitra, Leader &amp; Event</h2>
+          </div>
+          <div class="font-mono text-xs px-3 py-1.5 rounded-xl bg-cyanGlow/10 text-cyanGlow border border-cyanGlow/30">
+            Pilar 1–3: Sosok Mitra/Leader · Pilar 4: Kualitas Event
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pillarsGrid"></div>
+      </div>
+
+      <!-- Interactive Quests & Daily/Weekly Missions -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldGlow">Gamified Execution Quests</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Misi Standar &amp; Duplikasi (+XP Real-Time)</h2>
+          </div>
+          <span id="questSummaryBadge" class="font-mono text-xs text-goldGlow">0 / 0 Misi Selesai</span>
+        </div>
+
+        <div class="space-y-3" id="questsList"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PROGRAM & JADWAL EVENT 2027 (SBC/SBO, MBA, MPT, D'JOURNEY)   -->
+    <!-- ===================================================================== -->
+    <section id="view-events" class="view-section hidden space-y-6">
+      <!-- Programs Matrix -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-goldGlow">Mesin Pertemuan Berjenjang</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5 mb-4">Program &amp; Kualifikasi Maxima Academy</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-cyanGlow/30">
+            <div class="font-mono text-xs font-bold text-cyanGlow">SBC / SBO</div>
+            <h3 class="font-display font-bold text-white text-base mt-1">Smart Business Clinic &amp; Outlook</h3>
+            <p class="text-xs text-slate-300 mt-2">Edukasi dasar produk &amp; peluang bagi mitra, prospek, dan pembicara. <strong>SBO</strong> berskala lebih besar dengan materi serupa.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-emeraldGlow/30">
+            <div class="font-mono text-xs font-bold text-emeraldGlow">MBA</div>
+            <h3 class="font-display font-bold text-white text-base mt-1">Maxima Business Acceleration</h3>
+            <p class="text-xs text-slate-300 mt-2">Program/<em>training</em> diikuti mitra bersama pemateri: pendalaman Marketing Plan, strategi bisnis, &amp; kesiapan duplikasi.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-goldGlow/35">
+            <div class="font-mono text-xs font-bold text-goldGlow">MPT · MIN. 10 SPONSOR</div>
+            <h3 class="font-display font-bold text-white text-base mt-1">Maxima Professional Training</h3>
+            <p class="text-xs text-slate-300 mt-2"><em>Training</em> bersyarat khusus mitra dengan minimal <strong>10 sponsor</strong> untuk mencetak <em>leader</em> dan <em>trainer</em>.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-violetGlow/35">
+            <div class="font-mono text-xs font-bold text-violet-300">D'JOURNEY · BINTANG 4</div>
+            <h3 class="font-display font-bold text-white text-base mt-1">Apresiasi Bintang 4</h3>
+            <p class="text-xs text-slate-300 mt-2">Event apresiasi khusus bagi pencapai reward <strong>Bintang 4</strong> (jadwal April &amp; Oktober 2027).</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-amber-500/30">
+            <div class="font-mono text-xs font-bold text-amber-300">MCD &amp; APLI AWARD</div>
+            <h3 class="font-display font-bold text-white text-base mt-1">Momentum Besar Tahunan</h3>
+            <p class="text-xs text-slate-300 mt-2"><strong>MCD</strong> (<em>Maxima Champions Day</em>) dan <strong>APLI Award</strong> untuk pengakuan prestasi, karakter, &amp; standar tinggi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable & Interactive 2027 Event Schedule -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow">Kalender Operasional 2027</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Jadwal Event Januari – Desember 2027</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="filterQuarter" onchange="renderEvents()" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-none focus:border-cyanGlow">
+              <option value="ALL">Semua Kuartal (Q1–Q4)</option>
+              <option value="Q1">Q1 (Jan – Mar)</option>
+              <option value="Q2">Q2 (Apr – Jun)</option>
+              <option value="Q3">Q3 (Jul – Sep)</option>
+              <option value="Q4">Q4 (Okt – Des)</option>
+            </select>
+
+            <select id="filterCategory" onchange="renderEvents()" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-none focus:border-cyanGlow">
+              <option value="ALL">Semua Kategori</option>
+              <option value="SBC/SBO">SBC / SBO</option>
+              <option value="MBA">MBA</option>
+              <option value="MPT">MPT</option>
+              <option value="D'Journey">D'Journey</option>
+              <option value="Major">MCD / APLI / Promo Trip</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Admin Add Event Form (Visible when Admin role active) -->
+        <div id="adminAddEventBox" class="hidden mb-5 p-4 rounded-2xl bg-cyan-950/25 border border-cyanGlow/35">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-sm sm:text-base text-cyanGlow flex items-center gap-2">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Admin Control: Tambah Agenda Event 2027</span>
+            </h3>
+          </div>
+          <form onsubmit="handleAdminAddEvent(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input id="newEvDate" type="text" required placeholder="Tgl (misal: 28 Mar)" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs text-white focus:outline-none focus:border-cyanGlow" />
+            <select id="newEvMonth" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs text-white focus:outline-none focus:border-cyanGlow">
+              <option value="Januari|Q1">Januari</option>
+              <option value="Februari|Q1">Februari</option>
+              <option value="Maret|Q1">Maret</option>
+              <option value="April|Q2">April</option>
+              <option value="Mei|Q2">Mei</option>
+              <option value="Juni|Q2">Juni</option>
+              <option value="Juli|Q3">Juli</option>
+              <option value="Agustus|Q3">Agustus</option>
+              <option value="September|Q3">September</option>
+              <option value="Oktober|Q4">Oktober</option>
+              <option value="November|Q4">November</option>
+              <option value="Desember|Q4">Desember</option>
+            </select>
+            <select id="newEvCat" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs text-white focus:outline-none focus:border-cyanGlow">
+              <option value="SBC/SBO">SBC / SBO</option>
+              <option value="MBA">MBA</option>
+              <option value="MPT">MPT</option>
+              <option value="D'Journey">D'Journey</option>
+              <option value="Major">MCD / APLI / Trip</option>
+            </select>
+            <input id="newEvTitle" type="text" required placeholder="Nama Event &amp; Catatan" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-xs text-white focus:outline-none focus:border-cyanGlow" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-cyanGlow text-obsidian font-bold text-xs hover:bg-cyan-300 transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>Simpan Event</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: MONITORING & 1-PAGE SCORECARD + HASIL AKHIR                   -->
+    <!-- ===================================================================== -->
+    <section id="view-monitoring" class="view-section hidden space-y-6">
+      <!-- Practical Monitoring Methods -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldGlow">Evaluasi Berbasis Bukti Lapangan</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5 mb-4">Metode Monitoring Pemahaman Leader</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-cyanGlow/25">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-cyanGlow">METODE #01</span>
+              <i class="fa-solid fa-stopwatch text-cyanGlow"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">3-Minute Pitch / Roleplay</h3>
+            <p class="text-xs text-slate-300 mt-1.5">Paparan ringkas (3–5 menit) Product Knowledge &amp; Marketing Plan seolah di depan prospek, termasuk menjawab keberatan dasar.</p>
+            <button type="button" onclick="completeMonitoringDrill('pitch')" class="mt-3 w-full py-2 rounded-lg bg-cyanGlow/15 hover:bg-cyanGlow/25 text-cyanGlow border border-cyanGlow/35 text-xs font-bold transition">
+              Catat Simulasi Pitch (+30 XP)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-emeraldGlow/25">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-emeraldGlow">METODE #02</span>
+              <i class="fa-solid fa-chalkboard-user text-emeraldGlow"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Teach-Back (Duplikasi Mikro)</h3>
+            <p class="text-xs text-slate-300 mt-1.5">Leader melatih 1 mitra baru hingga mitra tersebut mampu menjelaskan ulang dasar produk dan alur Marketing Plan dengan benar.</p>
+            <button type="button" onclick="completeMonitoringDrill('teachback')" class="mt-3 w-full py-2 rounded-lg bg-emeraldGlow/15 hover:bg-emeraldGlow/25 text-emeraldGlow border border-emeraldGlow/35 text-xs font-bold transition">
+              Catat Teach-Back Sukses (+40 XP)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-goldGlow/25">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-goldGlow">METODE #03</span>
+              <i class="fa-solid fa-magnifying-glass-chart text-goldGlow"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Cek Akurasi &amp; Kualifikasi</h3>
+            <p class="text-xs text-slate-300 mt-1.5">Pantau ketepatan klaim produk, hitungan bonus saat closing, serta kelayakan syarat minimal 10 sponsor untuk masuk MPT.</p>
+            <button type="button" onclick="completeMonitoringDrill('accuracy')" class="mt-3 w-full py-2 rounded-lg bg-goldGlow/15 hover:bg-goldGlow/25 text-goldGlow border border-goldGlow/35 text-xs font-bold transition">
+              Verifikasi Akurasi Lapangan (+35 XP)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 1-Page Scorecard -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-goldGlow">Kartu Pantau Ringkas Leader</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">1-Page Scorecard Evaluasi</h2>
+          </div>
+          <div id="scorecardVerdict" class="px-3 py-1.5 rounded-xl font-mono text-xs font-bold border"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">NAMA LEADER / PESERTA</label>
+            <input id="scoreLeaderName" type="text" oninput="saveScorecardMeta()" placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-cyanGlow" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">PERIODE REVIEW</label>
+            <input id="scorePeriod" type="text" oninput="saveScorecardMeta()" placeholder="Contoh: Januari 2027 · Pra-MBA" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-cyanGlow" />
+          </div>
+        </div>
+
+        <div id="scorecardRows" class="space-y-3"></div>
+      </div>
+
+      <!-- FINAL OUTCOME (TAHAP 6) -->
+      <div class="glass-emerald rounded-2xl p-4 sm:p-6">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldGlow">Tahap 06 · Output Sistem</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5 mb-4">Hasil Akhir yang Diinginkan</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-obsidian/75 border border-emeraldGlow/30">
+            <div class="w-9 h-9 rounded-lg bg-emeraldGlow/20 text-emeraldGlow flex items-center justify-center mb-2.5">
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">1. Terbentuknya Tim Duplikasi</h3>
+            <p class="text-xs text-slate-300 mt-1">Mitra baru tidak hanya paham, tetapi mampu mengajar ulang dan bergerak mandiri di lapangan.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/75 border border-goldGlow/30">
+            <div class="w-9 h-9 rounded-lg bg-goldGlow/20 text-goldGlow flex items-center justify-center mb-2.5">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">2. Lahirnya Leader Penggerak Baru</h3>
+            <p class="text-xs text-slate-300 mt-1">Organisasi tidak lagi bergantung pada segelintir orang lama karena estafet kepemimpinan berjalan aktif.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/75 border border-cyanGlow/30">
+            <div class="w-9 h-9 rounded-lg bg-cyanGlow/20 text-cyanGlow flex items-center justify-center mb-2.5">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">3. Pertumbuhan Sehat &amp; Terukur</h3>
+            <p class="text-xs text-slate-300 mt-1">Rantai stagnasi terputus, kualitas event terjaga (full energi, antusias, positif), dan pencapaian meningkat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE-FIRST THUMB-FRIENDLY BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-cyanGlow/25 px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-nav="overview" onclick="navigateTo('overview')" class="mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i class="fa-solid fa-gauge-high text-sm"></i>
+        <span>Alur</span>
+      </button>
+      <button data-nav="standards" onclick="navigateTo('standards')" class="mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i class="fa-solid fa-cubes text-sm"></i>
+        <span>Pilar</span>
+      </button>
+      <button data-nav="events" onclick="navigateTo('events')" class="mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i class="fa-solid fa-calendar-days text-sm"></i>
+        <span>2027</span>
+      </button>
+      <button data-nav="monitoring" onclick="navigateTo('monitoring')" class="mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i class="fa-solid fa-chart-line text-sm"></i>
+        <span>Pantau</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- RESET CONFIRMATION MODAL (NO NATIVE alert/confirm) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-sm w-full p-5 border border-rose-500/30">
+      <div class="flex items-center gap-2.5 text-rose-400 mb-2">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <h3 class="font-display font-bold text-base text-white">Reset Data Demo?</h3>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        Semua XP, progress bar, status misi, RSVP event 2027, dan catatan 1-Page Scorecard akan dikembalikan ke kondisi awal 2027.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">Batal</button>
+        <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toastBox" class="fixed bottom-20 lg:bottom-6 right-4 z-50 pointer-events-none transition-all duration-300 toast-exit">
+    <div class="glass-panel px-4 py-3 rounded-xl border border-cyanGlow/40 flex items-center gap-2.5 shadow-xl max-w-xs sm:max-w-sm">
+      <i id="toastIcon" class="fa-solid fa-bolt text-goldGlow"></i>
+      <span id="toastText" class="text-xs font-semibold text-white"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA DEFINITIONS FOR MAXIMA ACADEMY 2027
+    // =========================================================================
+    const STORAGE_KEY = 'maxima_academy_2027_hud_v1';
+
+    const RANKS = [
+      { level: 1, title: 'Rookie Initiate', minXp: 0, icon: 'fa-rocket', color: 'text-cyanGlow' },
+      { level: 2, title: 'Field Duplicator', minXp: 120, icon: 'fa-clone', color: 'text-emeraldGlow' },
+      { level: 3, title: 'Acceleration Vanguard', minXp: 260, icon: 'fa-bolt', color: 'text-amber-300' },
+      { level: 4, title: 'MPT Catalyst', minXp: 420, icon: 'fa-crown', color: 'text-goldGlow' },
+      { level: 5, title: 'Grand Architect', minXp: 600, icon: 'fa-gem', color: 'text-purple-300' }
+    ];
+
+    const STAGES_DATA = [
+      { id: 's1', num: '01', title: 'Masalah Utama', desc: 'Pertumbuhan stagnan akibat leader/penggerak minim, tidak ada tim duplikasi, dan pemahaman MP & produk minim.', badge: 'Diagnostik' },
+      { id: 's2', num: '02', title: 'Wadah Solusi', desc: 'Maxima Academy sebagai rumah & payung kurikulum resmi untuk menyatukan pembinaan serta standar organisasi.', badge: 'Maxima Academy' },
+      { id: 's3', num: '03', title: 'Fondasi Standar', desc: '4 Pilar utama: Kompetensi & Duplikasi, Grooming Profesional, Sikap/Mentalitas/Visi (Grand Why & PMA), dan Kualitas Event.', badge: '4 Pilar' },
+      { id: 's4', num: '04', title: 'Program & Mesin Pertemuan', desc: 'SBC/SBO, MBA, MPT (min. 10 sponsor), D\'Journey (Bintang 4), MCD, dan APLI Award dalam Kalender 2027.', badge: 'Kalender 2027' },
+      { id: 's5', num: '05', title: 'Sistem Monitoring & Evaluasi', desc: '3-Minute Pitch, Teach-Back (duplikasi mikro), cek lapangan, dan 1-Page Scorecard untuk memantau leader.', badge: 'Scorecard' },
+      { id: 's6', num: '06', title: 'Hasil Akhir Diinginkan', desc: 'Terbentuknya Tim Duplikasi, lahirnya Leader Penggerak Baru, dan pertumbuhan sehat serta terukur.', badge: 'Output' }
+    ];
+
+    const PILLARS_DATA = [
+      {
+        num: 'PILAR 01',
+        title: 'Kompetensi & Duplikasi',
+        accent: 'cyanGlow',
+        icon: 'fa-graduation-cap',
+        summary: 'Menguasai Product Knowledge & Marketing Plan secara akurat, lalu mampu menduplikasikannya ke mitra baru.',
+        points: ['Paham manfaat, cara pakai & kecocokan produk', 'Paham alur & perhitungan Marketing Plan', 'Mampu melatih mitra lain menjelaskan ulang']
+      },
+      {
+        num: 'PILAR 02',
+        title: 'Grooming Profesional',
+        accent: 'goldGlow',
+        icon: 'fa-user-tie',
+        summary: 'Citra diri mencerminkan kredibilitas bisnis dan kesiapan menjadi panutan di setiap forum.',
+        points: ['Rapi & bersih dari ujung kepala hingga kaki', 'Fashionable, wangi, dan wajib bersepatu', 'Menjaga wibawa saat tampil di hadapan prospek/mitra']
+      },
+      {
+        num: 'PILAR 03',
+        title: 'Sikap, Mentalitas & Visi',
+        accent: 'emeraldGlow',
+        icon: 'fa-fire-flame-curved',
+        summary: 'Karakter kuat yang menjaga daya tahan jangka panjang di tengah proses lapangan.',
+        points: ['Sopan, berkarakter & Positive Mental Attitude (PMA)', 'Full energy, pantang menyerah, konsisten & komitmen penuh', 'Memiliki Grand Why (impian kuat) yang menggerakkan']
+      },
+      {
+        num: 'PILAR 04',
+        title: 'Standar Kualitas Event',
+        accent: 'violetGlow',
+        icon: 'fa-bolt',
+        summary: 'Setiap pertemuan wajib dikemas dengan atmosfer yang membangun dan terukur dari pra hingga pasca acara.',
+        points: ['Suasana wajib Full Energy, Antusias & Positif', 'Kualitas materi, MC, teknis & tempo acara terjaga', 'Diikuti follow-up cepat & evaluasi tim pasca-event']
+      }
+    ];
+
+    const INITIAL_QUESTS = [
+      { id: 'q1', title: 'Kuasai 3-Minute Pitch Product Knowledge & Marketing Plan', category: 'Duplikasi', xp: 45, done: false },
+      { id: 'q2', title: 'Terapkan Grooming Standar (Rapi, Bersih, Wangi, Bersepatu) di Event', category: 'Standar', xp: 30, done: false },
+      { id: 'q3', title: 'Tuliskan & Kunci Grand Why (Impian Kuat) + Komitmen Konsisten', category: 'Standar', xp: 35, done: false },
+      { id: 'q4', title: 'Jalankan Teach-Back: Bimbing 1 Mitra Baru Jelaskan Ulang Dasar', category: 'Duplikasi', xp: 55, done: false },
+      { id: 'q5', title: 'Hadir & Aktifkan Tim pada SBC / SBO atau MBA Terdekat', category: 'Standar', xp: 40, done: false },
+      { id: 'q6', title: 'Jaga Atmosfer Event: Full Energy, Antusias & Positif Tanpa Keluhan', category: 'Duplikasi', xp: 45, done: false }
+    ];
+
+    const INITIAL_EVENTS = [
+      { id: 'e1', quarter: 'Q1', month: 'Januari', date: '3 Jan (Min)', cat: 'SBC/SBO', title: 'SBO (Smart Business Outlook)', note: 'Edukasi dasar produk & peluang skala besar' },
+      { id: 'e2', quarter: 'Q1', month: 'Januari', date: '10 Jan (Min)', cat: 'MBA', title: 'MBA (Maxima Business Acceleration)', note: 'Training mitra bersama pemateri & pendalaman MP' },
+      { id: 'e3', quarter: 'Q1', month: 'Januari', date: '23 Jan (Sab)', cat: 'Major', title: 'MCD (Maxima Champions Day)', note: 'Momentum besar pembuka & pengakuan champions' },
+      { id: 'e4', quarter: 'Q1', month: 'Februari', date: '7 Feb (Min)', cat: 'SBC/SBO', title: 'SBC / SBO', note: 'Jadwal fleksibel · edukasi mitra & prospek' },
+      { id: 'e5', quarter: 'Q1', month: 'Februari', date: '14 Feb (Min)', cat: 'SBC/SBO', title: 'SBO', note: 'Pertemuan peluang bisnis skala lebih besar' },
+      { id: 'e6', quarter: 'Q1', month: 'Februari', date: '21 Feb (Min)', cat: 'MBA', title: 'MBA + Buka Puasa Bersama', note: 'Akselerasi bisnis & kebersamaan tim' },
+      { id: 'e7', quarter: 'Q1', month: 'Maret', date: '7 Mar (Min)', cat: 'SBC/SBO', title: 'SBC / SBO', note: 'Jadwal fleksibel · penguatan aliran prospek' },
+      { id: 'e8', quarter: 'Q1', month: 'Maret', date: '21 Mar (Min)', cat: 'MBA', title: 'MBA', note: 'Pendalaman strategi & kesiapan duplikasi' },
+
+      { id: 'e9', quarter: 'Q2', month: 'April', date: '4 & 11 Apr (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · edukasi dasar rutin' },
+      { id: 'e10', quarter: 'Q2', month: 'April', date: '18 Apr (Min)', cat: 'MBA', title: 'MBA', note: 'Training akselerasi bersama pemateri' },
+      { id: 'e11', quarter: 'Q2', month: 'April', date: '25 Apr (Min)', cat: "D'Journey", title: "D'Journey (Apresiasi Bintang 4)", note: 'Khusus peraih reward Maxima Bintang 4' },
+      { id: 'e12', quarter: 'Q2', month: 'Mei', date: '2 & 9 Mei (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · prospek & mitra baru' },
+      { id: 'e13', quarter: 'Q2', month: 'Mei', date: '16 Mei (Min)', cat: 'MBA', title: 'MBA', note: 'Penguatan duplikasi & evaluasi progres' },
+      { id: 'e14', quarter: 'Q2', month: 'Mei', date: 'TBD', cat: 'Major', title: 'Promo Trip (Menyusul)', note: 'Tanggal resmi menunggu penetapan perusahaan' },
+      { id: 'e15', quarter: 'Q2', month: 'Juni', date: '6 & 13 Jun (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · dorongan pertengahan tahun' },
+      { id: 'e16', quarter: 'Q2', month: 'Juni', date: '20 Jun (Min)', cat: 'MBA', title: 'MBA', note: 'Akselerasi menjelang paruh kedua 2027' },
+
+      { id: 'e17', quarter: 'Q3', month: 'Juli', date: '4 & 11 Jul (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · edukasi dasar & prospek' },
+      { id: 'e18', quarter: 'Q3', month: 'Juli', date: '25 Jul (Min)', cat: 'MPT', title: 'MPT (Maxima Professional Training)', note: 'Syarat wajib: minimal mensponsori 10 orang baru' },
+      { id: 'e19', quarter: 'Q3', month: 'Agustus', date: '1 & 8 Agu (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · aktivasi jaringan' },
+      { id: 'e20', quarter: 'Q3', month: 'Agustus', date: '22 Agu (Min)', cat: 'MBA', title: 'MBA', note: 'Duplikasi materi & penguatan tim inti' },
+      { id: 'e21', quarter: 'Q3', month: 'September', date: '5 Sep (Min)', cat: 'SBC/SBO', title: 'SBC / SBO', note: 'Jadwal fleksibel · pemanasan event besar' },
+      { id: 'e22', quarter: 'Q3', month: 'September', date: '18 Sep (Sab)', cat: 'Major', title: 'MCD (Target Lokasi: Jakarta)', note: 'Maxima Champions Day nasional' },
+      { id: 'e23', quarter: 'Q3', month: 'September', date: '24 Sep (Jum)', cat: 'MBA', title: 'MBA', note: 'Pasca-MCD acceleration & duplikasi' },
+
+      { id: 'e24', quarter: 'Q4', month: 'Oktober', date: '3 & 10 Okt (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · dorongan akhir tahun' },
+      { id: 'e25', quarter: 'Q4', month: 'Oktober', date: '17 Okt (Min)', cat: 'MBA', title: 'MBA', note: 'Training pendalaman MP & eksekusi tim' },
+      { id: 'e26', quarter: 'Q4', month: 'Oktober', date: '24 Okt (Min)', cat: "D'Journey", title: "D'Journey (Apresiasi Bintang 4)", note: 'Khusus peraih reward Maxima Bintang 4' },
+      { id: 'e27', quarter: 'Q4', month: 'Oktober', date: 'Tentatif', cat: 'Major', title: 'Promo Trip', note: 'Menunggu penetapan tanggal resmi' },
+      { id: 'e28', quarter: 'Q4', month: 'November', date: '7 & 14 Nov (Min)', cat: 'SBC/SBO', title: 'SBC / SBO (2 Sesi)', note: 'Jadwal fleksibel · penutupan kualifikasi' },
+      { id: 'e29', quarter: 'Q4', month: 'November', date: '21 Nov (Min)', cat: 'MBA', title: 'MBA', note: 'Konsolidasi tim & persiapan akhir tahun' },
+      { id: 'e30', quarter: 'Q4', month: 'Desember', date: '5 Des (Min)', cat: 'SBC/SBO', title: 'SBC / SBO', note: 'Jadwal fleksibel · edukasi penutup tahun' },
+      { id: 'e31', quarter: 'Q4', month: 'Desember', date: '11 Des (Sab)', cat: 'Major', title: 'APLI Award', note: 'Apresiasi & pengakuan standar industri' },
+      { id: 'e32', quarter: 'Q4', month: 'Desember', date: '19 Des (Min)', cat: 'MBA', title: 'MBA', note: 'Evaluasi tahunan & arah gerak 2028' }
+    ];
+
+    const INITIAL_SCORECARD_ITEMS = [
+      { id: 'sc1', aspect: 'Product Knowledge', indicator: 'Menjelaskan manfaat, cara kerja/pakai produk, dan kecocokan dengan kebutuhan prospek secara jelas & akurat.', status: 'ready', note: 'Siap presentasi 3 menit' },
+      { id: 'sc2', aspect: 'Marketing Plan', indicator: 'Memahami mekanisme kerja, perhitungan potensi/jenjang, dan langkah awal mulai tanpa membingungkan.', status: 'ready', note: 'Akurat saat simulasi' },
+      { id: 'sc3', aspect: 'Kapasitas Duplikasi', indicator: 'Mampu melatih mitra baru hingga bisa mempresentasikan dasar produk & MP secara mandiri.', status: 'coaching', note: 'Butuh 1 sesi Teach-Back lagi' },
+      { id: 'sc4', aspect: 'Standar Sikap & Energi', indicator: 'Sopan, berkarakter, PMA, komitmen, grooming rapi, serta energi positif di setiap pertemuan.', status: 'ready', note: 'Konsisten di event' }
+    ];
+
+    function getDefaultState() {
+      return {
+        role: 'mitra',
+        activeView: 'overview',
+        bonusXp: 40,
+        completedStages: ['s1', 's2'],
+        quests: JSON.parse(JSON.stringify(INITIAL_QUESTS)),
+        sponsorsCount: 4,
+        rsvpEventIds: ['e1', 'e2', 'e3'],
+        events: JSON.parse(JSON.stringify(INITIAL_EVENTS)),
+        scorecardMeta: {
+          leaderName: 'Leader Tim Inti',
+          period: 'Kuartal I · 2027'
+        },
+        scorecardItems: JSON.parse(JSON.stringify(INITIAL_SCORECARD_ITEMS))
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (err) {
+        console.error('Gagal memuat state:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Gagal menyimpan state:', err);
+      }
+    }
+
+    // =========================================================================
+    // GAMIFICATION ENGINE (XP, RANKS, PROGRESS BARS, BADGES, TOASTS)
+    // =========================================================================
+    function calculateTotalXp() {
+      const stageXp = state.completedStages.length * 25;
+      const questXp = state.quests.filter(q => q.done).reduce((sum, q) => sum + q.xp, 0);
+      const sponsorXp = Math.min(state.sponsorsCount, 10) * 15;
+      const rsvpXp = state.rsvpEventIds.length * 10;
+      return state.bonusXp + stageXp + questXp + sponsorXp + rsvpXp;
+    }
+
+    function getCurrentRank(xp) {
+      let current = RANKS[0];
+      let next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    function updateGamificationHUD() {
+      const xp = calculateTotalXp();
+      const { current, next } = getCurrentRank(xp);
+
+      // Header pills
+      document.getElementById('headerXpText').textContent = `${xp} XP`;
+      document.getElementById('headerRankText').textContent = current.title;
+
+      // Rank box
+      document.getElementById('rankLevelNum').textContent = `LV.${current.level}`;
+      document.getElementById('rankTitleDisplay').textContent = current.title;
+      const rankIconEl = document.getElementById('rankIcon');
+      rankIconEl.className = `fa-solid ${current.icon} text-2xl ${current.color}`;
+
+      if (next) {
+        const spanXp = next.minXp - current.minXp;
+        const gainedXp = xp - current.minXp;
+        const pct = Math.min(100, Math.max(4, Math.round((gainedXp / spanXp) * 100)));
+        document.getElementById('xpCounterBadge').textContent = `${xp} / ${next.minXp} XP`;
+        document.getElementById('xpProgressBar').style.width = `${pct}%`;
+        document.getElementById('nextRankHint').textContent = `Butuh ${Math.max(0, next.minXp - xp)} XP lagi menuju ${next.title}`;
+      } else {
+        document.getElementById('xpCounterBadge').textContent = `${xp} XP · MAX`;
+        document.getElementById('xpProgressBar').style.width = '100%';
+        document.getElementById('nextRankHint').textContent = 'Peringkat tertinggi Maxima Academy tercapai!';
+      }
+
+      // Bar 1: Standards & Curriculum
+      const stdQuests = state.quests.filter(q => q.category === 'Standar');
+      const stdDone = stdQuests.filter(q => q.done).length;
+      const stdPct = Math.round(((state.completedStages.length + stdDone) / (STAGES_DATA.length + stdQuests.length)) * 100);
+      document.getElementById('pctStandards').textContent = `${stdPct}%`;
+      document.getElementById('barStandards').style.width = `${stdPct}%`;
+
+      // Bar 2: Duplication Readiness
+      const dupQuests = state.quests.filter(q => q.category === 'Duplikasi');
+      const dupDone = dupQuests.filter(q => q.done).length;
+      const readyScoreCount = state.scorecardItems.filter(s => s.status === 'ready').length;
+      const dupPct = Math.round(((dupDone + readyScoreCount) / (dupQuests.length + state.scorecardItems.length)) * 100);
+      document.getElementById('pctDuplication').textContent = `${dupPct}%`;
+      document.getElementById('barDuplication').style.width = `${dupPct}%`;
+
+      // Bar 3: MPT 10 Sponsors
+      const mptPct = Math.min(100, Math.round((state.sponsorsCount / 10) * 100));
+      document.getElementById('mptSponsorCountText').textContent = `${state.sponsorsCount}/10`;
+      document.getElementById('barMpt').style.width = `${mptPct}%`;
+      const mptLabel = document.getElementById('mptStatusLabel');
+      if (state.sponsorsCount >= 10) {
+        mptLabel.textContent = 'LOLOS SYARAT MPT!';
+        mptLabel.className = 'text-[10px] font-bold text-emeraldGlow';
+      } else {
+        mptLabel.textContent = `Kurang ${10 - state.sponsorsCount} sponsor lagi`;
+        mptLabel.className = 'text-[10px] text-slate-400';
+      }
+
+      // Badges
+      const badges = [
+        { label: 'Curriculum Explorer', icon: 'fa-compass', unlocked: state.completedStages.length >= 4 },
+        { label: 'Pitch & Teach-Back Pro', icon: 'fa-microphone', unlocked: dupDone >= 2 },
+        { label: 'Event Mobilizer', icon: 'fa-calendar-check', unlocked: state.rsvpEventIds.length >= 3 },
+        { label: 'MPT 10-Sponsor Ready', icon: 'fa-award', unlocked: state.sponsorsCount >= 10 }
+      ];
+
+      const badgesHtml = badges.map(b => {
+        if (b.unlocked) {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-goldGlow/15 text-goldGlow border border-goldGlow/40">
+            <i class="fa-solid ${b.icon}"></i> ${b.label}
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 text-slate-500 border border-slate-800">
+          <i class="fa-solid fa-lock text-[10px]"></i> ${b.label}
+        </span>`;
+      }).join('');
+      document.getElementById('badgesContainer').innerHTML = badgesHtml;
+    }
+
+    let toastTimer = null;
+    function showToast(message, iconClass = 'fa-bolt text-goldGlow') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').className = `fa-solid ${iconClass}`;
+      box.classList.remove('toast-exit');
+      box.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('toast-enter');
+        box.classList.add('toast-exit');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // NAVIGATION & ROLE SWITCHER
+    // =========================================================================
+    function navigateTo(viewName) {
+      state.activeView = viewName;
+      saveState();
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? 'nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-cyanGlow text-obsidian shadow-lg shadow-cyanGlow/20'
+          : 'nav-btn px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-300 hover:bg-slate-800/80 hover:text-white';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? 'mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/35'
+          : 'mobile-nav-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition text-slate-400 hover:text-slate-200';
+      });
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      saveState();
+
+      const configs = {
+        mitra: {
+          desc: 'Fokus Mitra: misi harian, penguasaan MP & produk, standar grooming/sikap, & jadwal event',
+          btnClass: 'bg-cyanGlow text-obsidian'
+        },
+        leader: {
+          desc: 'Fokus Leader: duplikasi tim, simulasi 3-Minute Pitch & Teach-Back, serta target 10 sponsor MPT',
+          btnClass: 'bg-emeraldGlow text-obsidian'
+        },
+        admin: {
+          desc: 'Fokus Admin Perusahaan: kelola jadwal 2027, update 1-Page Scorecard leader, & pantau standar',
+          btnClass: 'bg-goldGlow text-obsidian'
+        }
+      };
+
+      document.querySelectorAll('.role-tab').forEach(btn => {
+        btn.className = 'role-tab px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white';
+      });
+      const activeTab = document.getElementById(`roleBtn-${role}`);
+      activeTab.className = `role-tab px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${configs[role].btnClass}`;
+
+      document.getElementById('roleDescBadge').textContent = configs[role].desc;
+
+      // Toggle Admin event builder
+      const adminBox = document.getElementById('adminAddEventBox');
+      if (role === 'admin') {
+        adminBox.classList.remove('hidden');
+      } else {
+        adminBox.classList.add('hidden');
+      }
+
+      renderRoleWorkspace();
+      showToast(`Mode aktif: ${role.toUpperCase()}`, 'fa-user-check text-cyanGlow');
+    }
+
+    function renderRoleWorkspace() {
+      const card = document.getElementById('roleWorkspaceCard');
+      if (state.role === 'mitra') {
+        card.className = 'glass-panel rounded-2xl p-4 sm:p-6 border border-cyanGlow/30';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow">Workspace Mitra</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">Langkah Cepat Mitra di Maxima Academy</h3>
+            </div>
+            <button type="button" onclick="navigateTo('standards')" class="px-3.5 py-2 rounded-xl bg-cyanGlow/15 hover:bg-cyanGlow/25 text-cyanGlow border border-cyanGlow/40 text-xs font-bold transition self-start sm:self-auto">
+              Buka Misi &amp; 4 Pilar →
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Mulai dari mengunci <strong>Grand Why</strong>, merapikan <strong>grooming</strong> (rapi, bersih, fashionable, wangi, bersepatu), menguasai <strong>Product Knowledge &amp; Marketing Plan</strong>, serta rutin hadir di <strong>SBC/SBO</strong> dan <strong>MBA</strong> bersama tim.
+          </p>
+        `;
+      } else if (state.role === 'leader') {
+        card.className = 'glass-emerald rounded-2xl p-4 sm:p-6';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldGlow">Workspace Leader</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">Mesin Duplikasi &amp; Kualifikasi MPT (Min. 10 Sponsor)</h3>
+            </div>
+            <button type="button" onclick="navigateTo('monitoring')" class="px-3.5 py-2 rounded-xl bg-emeraldGlow text-obsidian font-bold text-xs hover:bg-emerald-300 transition self-start sm:self-auto">
+              Jalankan Pitch &amp; Teach-Back →
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Pastikan mitra binaan Anda lolos <strong>3-Minute Pitch</strong> dan praktik <strong>Teach-Back</strong>, jaga kualitas event agar selalu <strong>full energy, antusias, dan positif</strong>, serta kejar syarat minimal <strong>10 sponsor</strong> menuju <strong>MPT</strong> dan target <strong>Bintang 4 (D'Journey)</strong>.
+          </p>
+        `;
+      } else {
+        card.className = 'glass-gold rounded-2xl p-4 sm:p-6';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-goldGlow">Workspace Admin Perusahaan</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">Kontrol Kalender 2027 &amp; Evaluasi Scorecard Leader</h3>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="navigateTo('events')" class="px-3.5 py-2 rounded-xl bg-goldGlow text-obsidian font-bold text-xs hover:bg-amber-300 transition">
+                Kelola Jadwal 2027
+              </button>
+              <button type="button" onclick="navigateTo('monitoring')" class="px-3.5 py-2 rounded-xl bg-obsidian/80 text-goldGlow border border-goldGlow/40 font-bold text-xs hover:bg-obsidian transition">
+                Update Scorecard
+              </button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Gunakan mode <strong>Admin</strong> untuk menambahkan agenda baru pada <strong>Kalender Event 2027</strong> dan memperbarui status <strong>1-Page Scorecard</strong> tiap leader sebelum naik panggung atau masuk ke jenjang pembinaan lanjutan.
+          </p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // CHAIN INSPECTOR & 6 STAGES RENDERER
+    // =========================================================================
+    const CHAIN_INFO = {
+      stagnasi: {
+        tag: 'DAMPAK #1 · PERTUMBUHAN STAGNAN',
+        tagClass: 'bg-rose-500/20 text-rose-300',
+        title: 'Mengapa Pertumbuhan Organisasi Menjadi Stagnan?',
+        desc: 'Ketika ekspansi melambat, penyebab utamanya bukan sekadar kurang jam kerja, melainkan tidak adanya penggandaan penggerak dan keseragaman pemahaman di lapangan.'
+      },
+      'minim-leader': {
+        tag: 'SEBAB #1 · LEADER / PENGGERAK MINIM',
+        tagClass: 'bg-amber-500/20 text-amber-300',
+        title: 'Beban Penggerak Bertumpu pada Orang Lama',
+        desc: 'Jika figur yang memimpin, membina, dan menyalakan semangat tim hanya sedikit, ritme ekspansi mudah tersendat saat kapasitas orang lama sudah penuh.'
+      },
+      'no-duplikasi': {
+        tag: 'SEBAB #2 · TIDAK ADA TIM DUPLIKASI',
+        tagClass: 'bg-amber-500/20 text-amber-300',
+        title: 'Belum Terbentuk Unit Duplikasi Mandiri',
+        desc: 'Tanpa tim duplikasi yang mampu mengajar ulang, mitra baru cenderung menunggu arahan langsung dan belum bisa menggandakan aktivitas secara mandiri.'
+      },
+      'minim-paham': {
+        tag: 'SEBAB #3 · PEMAHAMAN & PENGETAHUAN MINIM',
+        tagClass: 'bg-cyan-500/20 text-cyan-300',
+        title: 'Penguasaan Marketing Plan & Product Knowledge Belum Merata',
+        desc: 'Mitra yang belum menguasai produk dan Marketing Plan secara jelas akan ragu presentasi, sulit follow-up, dan tidak percaya diri menularkan ke tim.'
+      },
+      'solusi-pertemuan': {
+        tag: 'SOLUSI UTAMA · PERTEMUAN & MAXIMA ACADEMY',
+        tagClass: 'bg-emeraldGlow/20 text-emeraldGlow',
+        title: 'Pertemuan Terstruktur di bawah Maxima Academy',
+        desc: 'Pertemuan menjadi mesin pengubah: menutup celah pengetahuan lewat SBC/SBO & MBA, membentuk tim duplikasi via praktik ajar-ulang, serta menguatkan leader di MPT.'
+      }
+    };
+
+    function inspectChainNode(key) {
+      const info = CHAIN_INFO[key];
+      if (!info) return;
+      const tagEl = document.getElementById('inspectorTag');
+      tagEl.className = `font-mono text-[11px] font-bold px-2 py-0.5 rounded ${info.tagClass}`;
+      tagEl.textContent = info.tag;
+      document.getElementById('inspectorTitle').textContent = info.title;
+      document.getElementById('inspectorDesc').textContent = info.desc;
+    }
+
+    function renderStages() {
+      const grid = document.getElementById('stagesGrid');
+      grid.innerHTML = STAGES_DATA.map(st => {
+        const done = state.completedStages.includes(st.id);
+        return `
+          <div class="p-4 rounded-xl bg-obsidian/75 border ${done ? 'border-emeraldGlow/45' : 'border-slate-800'} flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs font-bold text-cyanGlow">TAHAP ${st.num}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${st.badge}</span>
+              </div>
+              <h3 class="font-display font-bold text-white text-base">${st.title}</h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${st.desc}</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleStage('${st.id}')"
+              class="mt-4 w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                done
+                  ? 'bg-emeraldGlow/20 text-emeraldGlow border border-emeraldGlow/40'
+                  : 'bg-slate-800/90 hover:bg-cyanGlow/15 text-slate-200 hover:text-cyanGlow border border-slate-700'
+              }"
+            >
+              <i class="fa-solid ${done ? 'fa-circle-check' : 'fa-circle'}"></i>
+              <span>${done ? 'Tercapai (+25 XP)' : 'Tandai Paham (+25 XP)'}</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStage(stageId) {
+      const idx = state.completedStages.indexOf(stageId);
+      if (idx >= 0) {
+        state.completedStages.splice(idx, 1);
+        showToast('Status tahap diperbarui', 'fa-circle-minus text-slate-400');
+      } else {
+        state.completedStages.push(stageId);
+        showToast('Tahap dikunci! +25 XP', 'fa-circle-check text-emeraldGlow');
+      }
+      saveState();
+      renderStages();
+      updateGamificationHUD();
+    }
+
+    // =========================================================================
+    // 4 PILLARS & INTERACTIVE QUESTS
+    // =========================================================================
+    function renderPillars() {
+      const grid = document.getElementById('pillarsGrid');
+      grid.innerHTML = PILLARS_DATA.map(p => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/80 border border-slate-800 hover:border-cyanGlow/35 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs font-bold text-cyanGlow">${p.num}</span>
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-goldGlow">
+              <i class="fa-solid ${p.icon}"></i>
+            </div>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">${p.title}</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">${p.summary}</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
+            ${p.points.map(pt => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emeraldGlow mt-0.5 text-[11px]"></i><span>${pt}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderQuests() {
+      const list = document.getElementById('questsList');
+      const doneCount = state.quests.filter(q => q.done).length;
+      document.getElementById('questSummaryBadge').textContent = `${doneCount} / ${state.quests.length} Misi Selesai`;
+
+      list.innerHTML = state.quests.map(q => `
+        <div class="p-3.5 sm:p-4 rounded-xl bg-obsidian/80 border ${q.done ? 'border-emeraldGlow/40' : 'border-slate-800'} flex items-center justify-between gap-3 transition">
+          <div class="flex items-start sm:items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onclick="toggleQuest('${q.id}')"
+              class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 transition ${
+                q.done
+                  ? 'bg-emeraldGlow text-obsidian font-bold'
+                  : 'bg-slate-900 border border-slate-600 text-transparent hover:border-cyanGlow'
+              }"
+            >
+              <i class="fa-solid fa-check text-xs"></i>
+            </button>
+            <div class="min-w-0">
+              <div class="font-semibold text-xs sm:text-sm ${q.done ? 'line-through text-slate-400' : 'text-white'}">${q.title}</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-cyanGlow">${q.category}</span>
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-goldGlow/15 text-goldGlow border border-goldGlow/30 shrink-0">
+            +${q.xp} XP
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function toggleQuest(questId) {
+      const q = state.quests.find(item => item.id === questId);
+      if (!q) return;
+      q.done = !q.done;
+      saveState();
+      renderQuests();
+      updateGamificationHUD();
+      if (q.done) {
+        showToast(`Misi selesai! +${q.xp} XP`, 'fa-trophy text-goldGlow');
+      } else {
+        showToast('Misi dibuka kembali', 'fa-rotate-left text-slate-400');
+      }
+    }
+
+    function adjustSponsors(delta) {
+      const nextVal = Math.max(0, Math.min(25, state.sponsorsCount + delta));
+      const prevReached = state.sponsorsCount >= 10;
+      state.sponsorsCount = nextVal;
+      saveState();
+      updateGamificationHUD();
+      if (!prevReached && nextVal >= 10) {
+        showToast('Selamat! Syarat 10 Sponsor MPT terpenuhi!', 'fa-award text-goldGlow');
+      } else {
+        showToast(`Sponsor tercatat: ${nextVal} orang`, 'fa-user-plus text-emeraldGlow');
+      }
+    }
+
+    // =========================================================================
+    // 2027 EVENTS & ADMIN EVENT BUILDER
+    // =========================================================================
+    function getCategoryStyle(cat) {
+      switch (cat) {
+        case 'SBC/SBO': return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        case 'MBA': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        case 'MPT': return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+        case "D'Journey": return 'bg-purple-500/15 text-purple-300 border-purple-500/35';
+        default: return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      }
+    }
+
+    function renderEvents() {
+      const qFilter = document.getElementById('filterQuarter').value;
+      const cFilter = document.getElementById('filterCategory').value;
+      const grid = document.getElementById('eventsGrid');
+
+      const filtered = state.events.filter(ev => {
+        const matchQ = qFilter === 'ALL' || ev.quarter === qFilter;
+        const matchC = cFilter === 'ALL' || ev.cat === cFilter;
+        return matchQ && matchC;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-6 text-center rounded-xl bg-obsidian/70 border border-slate-800 text-xs text-slate-400">Tidak ada agenda yang cocok dengan filter tersebut.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ev => {
+        const isRsvp = state.rsvpEventIds.includes(ev.id);
+        return `
+          <div class="p-4 rounded-xl bg-obsidian/80 border ${isRsvp ? 'border-cyanGlow/45' : 'border-slate-800'} flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] font-bold text-slate-300">${ev.month} · ${ev.date}</span>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border ${getCategoryStyle(ev.cat)}">${ev.cat}</span>
+              </div>
+              <h3 class="font-display font-bold text-white text-sm sm:text-base">${ev.title}</h3>
+              <p class="text-xs text-slate-400 mt-1">${ev.note}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="toggleEventRsvp('${ev.id}')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  isRsvp
+                    ? 'bg-cyanGlow text-obsidian'
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                }"
+              >
+                <i class="fa-solid ${isRsvp ? 'fa-check-double' : 'fa-calendar-plus'}"></i>
+                <span>${isRsvp ? 'Terdaftar (+10 XP)' : 'Ikuti Event'}</span>
+              </button>
+
+              ${
+                state.role === 'admin'
+                  ? `<button type="button" onclick="deleteAdminEvent('${ev.id}')" title="Hapus Event" class="p-2 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30 transition">
+                      <i class="fa-solid fa-trash text-xs"></i>
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEventRsvp(eventId) {
+      const idx = state.rsvpEventIds.indexOf(eventId);
+      if (idx >= 0) {
+        state.rsvpEventIds.splice(idx, 1);
+        showToast('RSVP event dibatalkan', 'fa-calendar-xmark text-slate-400');
+      } else {
+        state.rsvpEventIds.push(eventId);
+        showToast('Event ditandai! +10 XP', 'fa-calendar-check text-cyanGlow');
+      }
+      saveState();
+      renderEvents();
+      updateGamificationHUD();
+    }
+
+    function handleAdminAddEvent(e) {
+      e.preventDefault();
+      if (state.role !== 'admin') return;
+      const dateVal = document.getElementById('newEvDate').value.trim();
+      const [monthVal, quarterVal] = document.getElementById('newEvMonth').value.split('|');
+      const catVal = document.getElementById('newEvCat').value;
+      const titleVal = document.getElementById('newEvTitle').value.trim();
+      if (!dateVal || !titleVal) return;
+
+      state.events.unshift({
+        id: 'ev_' + Date.now(),
+        quarter: quarterVal,
+        month: monthVal,
+        date: dateVal,
+        cat: catVal,
+        title: titleVal,
+        note: 'Agenda ditambahkan oleh Admin Perusahaan'
+      });
+      saveState();
+      e.target.reset();
+      renderEvents();
+      showToast('Agenda 2027 berhasil ditambahkan!', 'fa-circle-plus text-goldGlow');
+    }
+
+    function deleteAdminEvent(eventId) {
+      if (state.role !== 'admin') return;
+      state.events = state.events.filter(ev => ev.id !== eventId);
+      state.rsvpEventIds = state.rsvpEventIds.filter(id => id !== eventId);
+      saveState();
+      renderEvents();
+      updateGamificationHUD();
+      showToast('Agenda dihapus', 'fa-trash text-rose-400');
+    }
+
+    // =========================================================================
+    // MONITORING DRILLS & 1-PAGE SCORECARD
+    // =========================================================================
+    function completeMonitoringDrill(type) {
+      const xpMap = { pitch: 30, teachback: 40, accuracy: 35 };
+      const labelMap = {
+        pitch: 'Simulasi 3-Minute Pitch tercatat',
+        teachback: 'Praktik Teach-Back duplikasi mikro tercatat',
+        accuracy: 'Cek akurasi lapangan terverifikasi'
+      };
+      const gained = xpMap[type] || 25;
+      state.bonusXp += gained;
+      saveState();
+      updateGamificationHUD();
+      showToast(`${labelMap[type]}! +${gained} XP`, 'fa-chart-line text-emeraldGlow');
+    }
+
+    function saveScorecardMeta() {
+      state.scorecardMeta.leaderName = document.getElementById('scoreLeaderName').value;
+      state.scorecardMeta.period = document.getElementById('scorePeriod').value;
+      saveState();
+    }
+
+    function renderScorecard() {
+      document.getElementById('scoreLeaderName').value = state.scorecardMeta.leaderName || '';
+      document.getElementById('scorePeriod').value = state.scorecardMeta.period || '';
+
+      const container = document.getElementById('scorecardRows');
+      const readyCount = state.scorecardItems.filter(i => i.status === 'ready').length;
+      const verdictEl = document.getElementById('scorecardVerdict');
+
+      if (readyCount === state.scorecardItems.length) {
+        verdictEl.className = 'px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-emeraldGlow/15 text-emeraldGlow border border-emeraldGlow/40';
+        verdictEl.textContent = 'STATUS: SIAP DUPLIKASI PENUH';
+      } else {
+        verdictEl.className = 'px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-goldGlow/15 text-goldGlow border border-goldGlow/40';
+        verdictEl.textContent = `STATUS: ${readyCount}/${state.scorecardItems.length} SIAP · PERLU COACHING`;
+      }
+
+      container.innerHTML = state.scorecardItems.map(item => {
+        const isReady = item.status === 'ready';
+        return `
+          <div class="p-4 rounded-xl bg-obsidian/80 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-bold text-white text-sm sm:text-base">${item.aspect}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded ${isReady ? 'bg-emeraldGlow/15 text-emeraldGlow' : 'bg-amber-500/15 text-amber-300'}">
+                  ${isReady ? 'PAHAM / SIAP' : 'PERLU COACHING'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">${item.indicator}</p>
+              <input
+                type="text"
+                value="${item.note}"
+                onchange="updateScorecardNote('${item.id}', this.value)"
+                placeholder="Catatan bukti lapangan..."
+                class="mt-2 w-full sm:max-w-md px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-cyanGlow"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="setScorecardStatus('${item.id}', 'ready')"
+                class="px-3 py-2 rounded-xl text-xs font-bold transition ${
+                  isReady
+                    ? 'bg-emeraldGlow text-obsidian'
+                    : 'bg-slate-800 hover:bg-emeraldGlow/20 text-slate-300 hover:text-emeraldGlow'
+                }"
+              >
+                Paham
+              </button>
+              <button
+                type="button"
+                onclick="setScorecardStatus('${item.id}', 'coaching')"
+                class="px-3 py-2 rounded-xl text-xs font-bold transition ${
+                  !isReady
+                    ? 'bg-goldGlow text-obsidian'
+                    : 'bg-slate-800 hover:bg-goldGlow/20 text-slate-300 hover:text-goldGlow'
+                }"
+              >
+                Perlu Coaching
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setScorecardStatus(id, status) {
+      const item = state.scorecardItems.find(i => i.id === id);
+      if (!item) return;
+      item.status = status;
+      saveState();
+      renderScorecard();
+      updateGamificationHUD();
+      showToast(`Scorecard ${item.aspect} diperbarui`, 'fa-clipboard-check text-emeraldGlow');
+    }
+
+    function updateScorecardNote(id, val) {
+      const item = state.scorecardItems.find(i => i.id === id);
+      if (!item) return;
+      item.note = val;
+      saveState();
+    }
+
+    // =========================================================================
+    // RESET MODAL
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      saveState();
+      closeResetModal();
+      initApp();
+      showToast('Data demo berhasil direset ke awal 2027', 'fa-rotate-left text-cyanGlow');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function initApp() {
+      renderStages();
+      renderPillars();
+      renderQuests();
+      renderEvents();
+      renderScorecard();
+      switchRole(state.role || 'mitra');
+      navigateTo(state.activeView || 'overview');
+      updateGamificationHUD();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
